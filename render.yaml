@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: rememberx-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_NAME
+        value: RememberX
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "43200"
+      - key: BACKEND_CORS_ORIGINS
+        value: https://rememberx-frontend.onrender.com,https://your-frontend-domain
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: OAUTH_REDIRECT_URI
+        value: https://rememberx-backend.onrender.com/auth/google/callback
+      - key: FRONTEND_URL
+        value: https://rememberx-frontend.onrender.com
+      - key: DATABASE_URL
+        value: sqlite:///./rememberx.db
